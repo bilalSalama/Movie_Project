@@ -2,7 +2,7 @@
 // 1- API Configuration
 // ============================
 
-const API_KEY = "f3dd138291c1859ee2f4a104d2344684";
+const API_KEY = "4d4bc224b1737acb8e209db534cb6c8b";
 const API_URL = "https://api.themoviedb.org/3/";
 
 // ============================
