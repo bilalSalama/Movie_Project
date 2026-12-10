@@ -403,7 +403,14 @@ async function loadAllData() {
       loadPopular(),
     ]);
 
-    document.dispatchEvent(new Event("apiReady"));
+    // Fire after the page scripts have all run, so main.js has attached its listener.
+    const fire = () => setTimeout(() => document.dispatchEvent(new Event("apiReady")), 0);
+
+    if (document.readyState === "complete") {
+      fire();
+    } else {
+      window.addEventListener("load", fire, { once: true });
+    }
   } catch (error) {
     console.log(error);
   }
